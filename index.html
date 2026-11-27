@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Water Monitoring and Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= LOGIN / AUTH PAGE VIEW ================= -->
+  <div id="login-view" class="login-page">
+    <div class="login-card">
+      <!-- Language Selector at Top of Login Page -->
+      <div class="login-lang-row">
+        <span class="lang-label" data-i18n="selectLanguage">Language</span>
+        <div class="lang-toggle" role="group" aria-label="Language selection">
+          <button type="button" class="lang-btn active" data-lang="en" id="login-lang-en">English</button>
+          <button type="button" class="lang-btn" data-lang="te" id="login-lang-te">తెలుగు</button>
+        </div>
+      </div>
+
+      <!-- Water-Themed Logo & Project Name -->
+      <div class="login-brand">
+        <div class="water-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <path d="M32 6C32 6 12 28.5 12 41C12 52.05 20.95 60 32 60C43.05 60 52 52.05 52 41C52 28.5 32 6 32 6Z" fill="url(#dropGrad)" />
+            <path d="M16 42C20.5 39 25 44 32 41C38.5 38.2 43.5 42.5 48 40" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.88" />
+            <circle cx="24" cy="33" r="2.6" fill="#FFFFFF" opacity="0.72" />
+            <defs>
+              <linearGradient id="dropGrad" x1="32" y1="6" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#0284C7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="project-title" data-i18n="projectTitle">Smart Water Monitoring and Management System</h1>
+        <p class="login-subtitle" data-i18n="loginSubtitle">College Project Software Prototype — Simulation Mode</p>
+      </div>
+
+      <!-- Auth Mode Tabs (Sign In / Sign Up) -->
+      <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+        <button type="button" id="tab-signin" class="auth-tab active" role="tab" aria-selected="true" data-i18n="signInBtn">
+          Sign In
+        </button>
+        <button type="button" id="tab-signup" class="auth-tab" role="tab" aria-selected="false" data-i18n="signUpBtn">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Sign In Form (Already Registered Users) -->
+      <form id="signin-form" class="login-form" novalidate>
+        <p class="auth-section-caption" data-i18n="signInSubtitle">Sign in with your registered email or username</p>
+
+        <div class="form-group">
+          <label for="signin-identifier" data-i18n="emailOrUsernameLabel">Email or Username</label>
+          <input
+            type="text"
+            id="signin-identifier"
+            name="identifier"
+            autocomplete="username"
+            placeholder="Enter email or full name"
+            data-i18n-placeholder="emailOrUsernamePlaceholder"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signin-password" data-i18n="passwordLabel">Password</label>
+          <input
+            type="password"
+            id="signin-password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            data-i18n-placeholder="passwordPlaceholder"
+            required
+          />
+        </div>
+
+        <p id="signin-error" class="form-error hidden" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="signin-submit-btn" data-i18n="signInBtn">
+          Sign In
+        </button>
+
+        <p class="auth-switch-text">
+          <span data-i18n="newUserPrompt">New user?</span>
+          <button type="button" id="link-to-signup" class="auth-link-btn" data-i18n="createAccountLink">
+            Create an account
+          </button>
+        </p>
+      </form>
+
+      <!-- Sign Up Form (New Users) -->
+      <form id="signup-form" class="login-form hidden" novalidate>
+        <p class="auth-section-caption" data-i18n="signUpSubtitle">Create a new demo account to access the dashboard</p>
+
+        <div class="form-group">
+          <label for="signup-name" data-i18n="fullNameLabel">Full Name</label>
+          <input
+            type="text"
+            id="signup-name"
+            name="fullName"
+            autocomplete="name"
+            placeholder="Enter your full name"
+            data-i18n-placeholder="fullNamePlaceholder"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email" data-i18n="emailAddressLabel">Email Address</label>
+          <input
+            type="email"
+            id="signup-email"
+            name="email"
+            autocomplete="email"
+            placeholder="Enter your email address"
+            data-i18n-placeholder="emailAddressPlaceholder"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password" data-i18n="createPasswordLabel">Create Password</label>
+          <input
+            type="password"
+            id="signup-password"
+            name="password"
+            autocomplete="new-password"
+            placeholder="Create a password (min. 4 characters)"
+            data-i18n-placeholder="createPasswordPlaceholder"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-confirm" data-i18n="confirmPasswordLabel">Confirm Password</label>
+          <input
+            type="password"
+            id="signup-confirm"
+            name="confirmPassword"
+            autocomplete="new-password"
+            placeholder="Re-enter your password"
+            data-i18n-placeholder="confirmPasswordPlaceholder"
+            required
+          />
+        </div>
+
+        <p id="signup-error" class="form-error hidden" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="signup-submit-btn" data-i18n="signUpBtn">
+          Sign Up
+        </button>
+
+        <p class="auth-switch-text">
+          <span data-i18n="alreadyHaveAccountPrompt">Already have an account?</span>
+          <button type="button" id="link-to-signin" class="auth-link-btn" data-i18n="signInBtn">
+            Sign In
+          </button>
+        </p>
+      </form>
+
+      <!-- Prototype & Security Note -->
+      <div class="demo-note">
+        <span class="badge-sim" data-i18n="simBadge">Simulation Mode — No Hardware Connected</span>
+        <p data-i18n="securityDemoNote">
+          College demonstration prototype: localStorage-based accounts are not secure and must not be used for real accounts.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN DASHBOARD VIEW ================= -->
+  <div id="dashboard-view" class="dashboard-page hidden">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-wrap">
+          <div class="water-logo-sm" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+              <path d="M32 6C32 6 12 28.5 12 41C12 52.05 20.95 60 32 60C43.05 60 52 52.05 52 41C52 28.5 32 6 32 6Z" fill="#0284C7" />
+              <path d="M18 42C22 39.5 26 43.5 32 41C38 38.5 42.5 42 46 40" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="topbar-title" data-i18n="projectTitle">Smart Water Monitoring and Management System</h1>
+            <div class="sim-pill-wrap">
+              <span class="sim-pill" data-i18n="simBadge">Simulation Mode — No Hardware Connected</span>
+              <span id="monitoring-pill" class="monitor-pill active" data-i18n="statusActive">Monitoring: Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="user-controls">
+          <div class="user-meta">
+            <span id="welcome-text" class="welcome-text">Welcome, User</span>
+            <span id="current-lang-text" class="lang-indicator">Language: English</span>
+          </div>
+          <div class="topbar-actions">
+            <div class="lang-toggle compact" role="group" aria-label="Switch Language">
+              <button type="button" class="lang-btn active" data-lang="en" id="dash-lang-en">English</button>
+              <button type="button" class="lang-btn" data-lang="te" id="dash-lang-te">తెలుగు</button>
+            </div>
+            <button type="button" id="signout-btn" class="btn btn-outline-danger" data-i18n="signOutBtn">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-container">
+      <!-- Four Main Monitoring Sections -->
+      <div class="dashboard-grid">
+        <!-- A. Water Quality -->
+        <section class="card" aria-labelledby="quality-heading">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="section-icon" aria-hidden="true">💧</span>
+              <h2 id="quality-heading" data-i18n="waterQualityTitle">Water Quality</h2>
+            </div>
+            <span id="quality-overall-badge" class="status-badge status-normal" data-i18n="statusNormal">Normal</span>
+          </div>
+
+          <div class="metrics-list">
+            <!-- pH -->
+            <div class="metric-item">
+              <div class="metric-top">
+                <span class="metric-name" data-i18n="phLabel">pH Value</span>
+                <span id="ph-status" class="status-badge status-normal">Normal</span>
+              </div>
+              <div class="metric-bottom">
+                <span id="ph-value" class="metric-value">7.2</span>
+                <span class="metric-limit" data-i18n="phLimit">Safe limit: 6.5 – 8.5</span>
+              </div>
+            </div>
+
+            <!-- TDS -->
+            <div class="metric-item">
+              <div class="metric-top">
+                <span class="metric-name" data-i18n="tdsLabel">TDS Value (ppm)</span>
+                <span id="tds-status" class="status-badge status-normal">Normal</span>
+              </div>
+              <div class="metric-bottom">
+                <span id="tds-value" class="metric-value">240 ppm</span>
+                <span class="metric-limit" data-i18n="tdsLimit">Safe limit: ≤ 500 ppm</span>
+              </div>
+            </div>
+
+            <!-- Turbidity -->
+            <div class="metric-item">
+              <div class="metric-top">
+                <span class="metric-name" data-i18n="turbidityLabel">Turbidity (NTU)</span>
+                <span id="turbidity-status" class="status-badge status-normal">Normal</span>
+              </div>
+              <div class="metric-bottom">
+                <span id="turbidity-value" class="metric-value">1.8 NTU</span>
+                <span class="metric-limit" data-i18n="turbidityLimit">Safe limit: ≤ 5 NTU</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. Water Tank Level -->
+        <section class="card" aria-labelledby="tank-heading">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="section-icon" aria-hidden="true">🛢️</span>
+              <h2 id="tank-heading" data-i18n="tankLevelTitle">Tank Level</h2>
+            </div>
+            <span id="tank-status-badge" class="status-badge status-normal" data-i18n="statusNormal">Normal</span>
+          </div>
+
+          <div class="tank-layout">
+            <div class="tank-visual-wrap">
+              <div class="tank-container" aria-label="Visual water tank">
+                <div id="tank-water" class="tank-water" style="height: 60%;">
+                  <div class="wave wave1"></div>
+                  <div class="wave wave2"></div>
+                </div>
+                <div class="tank-marks">
+                  <span>100%</span>
+                  <span>75%</span>
+                  <span>50%</span>
+                  <span>25%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tank-info">
+              <div class="tank-percent-display">
+                <span class="tank-percent-label" data-i18n="currentLevelLabel">Current Level</span>
+                <span id="tank-percent-value" class="tank-percent-number">60%</span>
+              </div>
+
+              <p id="tank-warning-msg" class="tank-message normal" data-i18n="tankNormalMsg">
+                Water level is within the normal range.
+              </p>
+
+              <div class="tank-buttons">
+                <button type="button" id="btn-fill-tank" class="btn btn-primary" data-i18n="fillTankBtn">Fill Tank (+10%)</button>
+                <button type="button" id="btn-drain-tank" class="btn btn-secondary" data-i18n="drainTankBtn">Drain Tank (-10%)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. Leakage Detection -->
+        <section class="card" aria-labelledby="leak-heading">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="section-icon" aria-hidden="true">🚰</span>
+              <h2 id="leak-heading" data-i18n="leakageTitle">Leakage Detection</h2>
+            </div>
+            <span id="leak-status-badge" class="status-badge status-normal" data-i18n="noLeakBadge">No Leak</span>
+          </div>
+
+          <div id="leak-panel" class="leak-panel safe">
+            <div class="leak-status-row">
+              <span id="leak-icon" class="leak-indicator-dot safe"></span>
+              <strong id="leak-headline" data-i18n="leakSafeHeadline">No Water Leakage Detected</strong>
+            </div>
+            <p id="leak-description" class="leak-description" data-i18n="leakSafeDesc">
+              Pipeline flow is steady and no water loss is detected.
+            </p>
+            <div class="leak-loss-box">
+              <span data-i18n="estWaterLossLabel">Estimated Water Loss:</span>
+              <strong id="leak-loss-value">0.0 L</strong>
+            </div>
+          </div>
+
+          <div class="leak-buttons">
+            <button type="button" id="btn-leak-start" class="btn btn-danger" data-i18n="simulateLeakBtn">Simulate Leak</button>
+            <button type="button" id="btn-leak-stop" class="btn btn-secondary" data-i18n="stopLeakBtn">Stop Leak</button>
+          </div>
+        </section>
+
+        <!-- D. Alerts -->
+        <section class="card" aria-labelledby="alerts-heading">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="section-icon" aria-hidden="true">🔔</span>
+              <h2 id="alerts-heading" data-i18n="alertsTitle">Alerts</h2>
+            </div>
+            <span id="alerts-count-badge" class="status-badge status-normal">1</span>
+          </div>
+
+          <ul id="alerts-list" class="alerts-list" aria-live="polite">
+            <!-- Populated dynamically by JavaScript -->
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer Disclaimer -->
+    <footer class="dashboard-footer">
+      <p class="disclaimer-text" data-i18n="disclaimerText">
+        Note: Simulation Mode — No Hardware Connected. All sensor readings are simulated for educational demonstration only and cannot confirm drinking-water safety.
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
